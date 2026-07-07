@@ -1,0 +1,641 @@
+/* =========================================================================
+   PARA YANIN — Hoja de estilos principal
+   -------------------------------------------------------------------------
+   Todo el sistema de color y tipografía vive en :root como variables CSS.
+   Para cambiar la paleta de toda la página, solo edita los valores aquí.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root{
+  /* ---------- PALETA (edita aquí para cambiar los colores globales) ---------- */
+  --rosa-pastel:      #F6C9DA;
+  --blanco-crema:     #FFFDF8;
+  --beige:            #EFE1C9;
+  --amarillo-suave:   #FBE8AE;
+  --celeste-pastel:   #C3E6F2;
+  --azul-noche:       #232B4D;
+  --azul-noche-2:     #171C36;
+  --texto-oscuro:     #33324a;
+  --dorado:           #E7B65C;
+
+  /* ---------- TIPOGRAFÍA ---------- */
+  --fuente-display: 'Fraunces', 'Georgia', serif;
+  --fuente-manuscrita: 'Caveat', cursive;
+  --fuente-cuerpo: 'Quicksand', 'Segoe UI', sans-serif;
+
+  /* ---------- ESPACIADO / FORMA ---------- */
+  --radio-card: 22px;
+  --sombra-suave: 0 20px 45px rgba(35, 43, 77, 0.12);
+  --sombra-fuerte: 0 30px 60px rgba(35, 43, 77, 0.22);
+  --transicion-suave: 700ms cubic-bezier(.19,1,.22,1);
+}
+
+/* ============================= RESET BÁSICO ============================= */
+*, *::before, *::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  font-family: var(--fuente-cuerpo);
+  color: var(--texto-oscuro);
+  background: var(--blanco-crema);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img{ max-width: 100%; display:block; }
+h1,h2,h3{ font-family: var(--fuente-display); margin: 0; }
+p{ margin: 0; }
+button{ font-family: inherit; cursor: pointer; border: none; background: none; }
+a{ color: inherit; }
+
+/* Respeta preferencia de "reducir movimiento" del sistema operativo */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+::selection{ background: var(--rosa-pastel); color: var(--azul-noche); }
+
+/* =========================================================================
+   ESCENA 1 — PANTALLA DE CARGA
+   ========================================================================= */
+#loader{
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at 50% 20%, var(--azul-noche) 0%, var(--azul-noche-2) 75%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  z-index: 9999;
+  transition: opacity 900ms ease, visibility 900ms ease;
+  overflow: hidden;
+}
+#loader.oculto{ opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-luna{
+  width: 90px; height: 90px;
+  margin-bottom: 28px;
+  animation: flotar 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px rgba(251,232,174,0.45));
+}
+.loader-texto{
+  color: var(--blanco-crema);
+  font-family: var(--fuente-manuscrita);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: .5px;
+  margin-bottom: 22px;
+  text-align: center;
+  padding: 0 20px;
+}
+.loader-barra-contenedor{
+  width: min(280px, 70vw);
+  height: 6px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.15);
+  overflow: hidden;
+}
+.loader-barra{
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--rosa-pastel), var(--amarillo-suave));
+  transition: width 200ms ease-out;
+}
+.loader-corazones{ position:absolute; inset:0; pointer-events:none; }
+
+/* =========================================================================
+   FONDO ESTRELLADO REUTILIZABLE (para secciones oscuras)
+   ========================================================================= */
+.cielo-estrellado{ position:absolute; inset:0; overflow:hidden; z-index:0; }
+.estrella{
+  position:absolute; border-radius:50%;
+  background: var(--blanco-crema);
+  animation: parpadeo 3s ease-in-out infinite;
+}
+@keyframes parpadeo{
+  0%,100%{ opacity:.25; transform:scale(1); }
+  50%{ opacity:1; transform:scale(1.3); }
+}
+@keyframes flotar{
+  0%,100%{ transform: translateY(0px); }
+  50%{ transform: translateY(-16px); }
+}
+@keyframes flotarSuave{
+  0%,100%{ transform: translateY(0px) rotate(-2deg); }
+  50%{ transform: translateY(-10px) rotate(2deg); }
+}
+
+/* =========================================================================
+   ESCENA 2 — HERO PRINCIPAL
+   ========================================================================= */
+#hero{
+  position: relative;
+  min-height: 100svh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+  background: linear-gradient(180deg, var(--azul-noche-2) 0%, var(--azul-noche) 55%, #3a4a7a 100%);
+  overflow:hidden;
+  padding: 40px 20px;
+}
+.nube{
+  position:absolute;
+  background: rgba(255,255,255,0.85);
+  border-radius: 100px;
+  filter: blur(1px);
+  opacity: 0.55;
+}
+.nube::before, .nube::after{
+  content:''; position:absolute; background:inherit; border-radius:100px;
+}
+.nube-1{ width:140px; height:40px; top:12%; left:-10%; animation: moverNube 60s linear infinite; }
+.nube-1::before{ width:70px; height:70px; top:-30px; left:15px; }
+.nube-1::after{ width:50px; height:50px; top:-20px; left:70px; }
+.nube-2{ width:180px; height:46px; top:22%; left:-20%; animation: moverNube 80s linear infinite 8s; opacity:.4;}
+.nube-2::before{ width:80px; height:80px; top:-32px; left:20px; }
+.nube-2::after{ width:60px; height:60px; top:-22px; left:90px; }
+.nube-3{ width:120px; height:36px; top:8%; left:-15%; animation: moverNube 70s linear infinite 20s; opacity:.35;}
+.nube-3::before{ width:60px; height:60px; top:-26px; left:15px; }
+@keyframes moverNube{ from{ transform: translateX(0); } to{ transform: translateX(140vw); } }
+
+.hero-luna{
+  position:absolute; top: 8%; right: 8%;
+  width: min(140px, 22vw);
+  animation: flotar 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 35px rgba(251,232,174,0.5));
+}
+.hero-contenido{ position:relative; z-index:2; max-width: 800px; }
+.hero-eyebrow{
+  color: var(--rosa-pastel);
+  font-family: var(--fuente-manuscrita);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  display:block; margin-bottom: 6px;
+  opacity:0; animation: aparecerArriba 1s var(--transicion-suave) forwards .3s;
+}
+.hero-titulo{
+  color: var(--blanco-crema);
+  font-size: clamp(3rem, 11vw, 7rem);
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1;
+  opacity:0; animation: aparecerArriba 1.1s var(--transicion-suave) forwards .5s;
+}
+.hero-subtitulo{
+  color: var(--celeste-pastel);
+  font-family: var(--fuente-manuscrita);
+  font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+  margin-top: 18px;
+  opacity:0; animation: aparecerArriba 1.1s var(--transicion-suave) forwards .8s;
+}
+@keyframes aparecerArriba{
+  from{ opacity:0; transform: translateY(30px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.btn-comenzar{
+  margin-top: 42px;
+  padding: 16px 38px;
+  border-radius: 100px;
+  background: linear-gradient(120deg, var(--rosa-pastel), var(--amarillo-suave));
+  color: var(--azul-noche);
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 15px 35px rgba(247,198,217,0.35);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease;
+  opacity:0; animation: aparecerArriba 1.1s var(--transicion-suave) forwards 1.1s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-comenzar:hover{ transform: translateY(-4px) scale(1.04); box-shadow: 0 20px 45px rgba(247,198,217,0.5); }
+.btn-comenzar:active{ transform: translateY(-1px) scale(0.99); }
+.btn-comenzar:focus-visible{ outline: 3px solid var(--celeste-pastel); outline-offset: 3px; }
+
+.hero-scroll-hint{
+  position:absolute; bottom: 30px; left:50%; transform: translateX(-50%);
+  color: var(--celeste-pastel); font-size: .78rem; letter-spacing: 3px; text-transform: uppercase;
+  opacity: .7;
+  animation: rebotar 2.2s ease-in-out infinite;
+}
+@keyframes rebotar{ 0%,100%{ transform: translate(-50%,0);} 50%{ transform: translate(-50%,8px);} }
+
+/* Corazones y estrellas flotantes reutilizables */
+.corazon-flotante{
+  position:absolute; width: 18px; opacity:.8;
+  animation: subirCorazon linear infinite;
+}
+@keyframes subirCorazon{
+  0%{ transform: translateY(10vh) translateX(0) rotate(0deg); opacity:0; }
+  10%{ opacity:.85; }
+  90%{ opacity:.6; }
+  100%{ transform: translateY(-40vh) translateX(20px) rotate(25deg); opacity:0; }
+}
+
+/* =========================================================================
+   SECCIÓN GENÉRICA / TÍTULOS
+   ========================================================================= */
+.seccion{
+  position: relative;
+  padding: 110px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.seccion-titulo{
+  text-align:center;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--azul-noche);
+  margin-bottom: 14px;
+}
+.seccion-subtitulo{
+  text-align:center;
+  font-family: var(--fuente-manuscrita);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  color: #7c7098;
+  margin-bottom: 60px;
+}
+
+/* Revelado al hacer scroll (JS agrega la clase .visible) */
+.reveal{ opacity: 0; transform: translateY(40px); transition: opacity 1s var(--transicion-suave), transform 1s var(--transicion-suave); }
+.reveal.visible{ opacity: 1; transform: translateY(0); }
+.reveal-zoom{ opacity:0; transform: scale(.85); transition: opacity .9s var(--transicion-suave), transform .9s var(--transicion-suave); }
+.reveal-zoom.visible{ opacity:1; transform: scale(1); }
+
+/* =========================================================================
+   ESCENA 3 — LA CARTA
+   ========================================================================= */
+#carta-seccion{ background: linear-gradient(180deg, var(--blanco-crema), var(--beige)); }
+.carta-envoltorio{
+  max-width: 640px; margin: 0 auto;
+  perspective: 1600px;
+}
+.carta{
+  position: relative;
+  background: var(--blanco-crema);
+  border-radius: var(--radio-card);
+  box-shadow: var(--sombra-suave);
+  padding: 50px 40px;
+  border: 1px solid rgba(35,43,77,0.06);
+  transform-origin: top center;
+}
+.carta::before{
+  content:'';
+  position:absolute; top:0; left:0; right:0; height: 10px;
+  background: linear-gradient(90deg, var(--rosa-pastel), var(--amarillo-suave), var(--celeste-pastel));
+  border-radius: var(--radio-card) var(--radio-card) 0 0;
+}
+.carta-sello{
+  width: 60px; height:60px; margin: -50px auto 20px;
+  background: var(--rosa-pastel);
+  border-radius: 50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1.6rem;
+  box-shadow: var(--sombra-suave);
+  border: 3px solid var(--blanco-crema);
+}
+.carta-texto{
+  font-family: var(--fuente-manuscrita);
+  font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+  color: var(--texto-oscuro);
+  min-height: 220px;
+  white-space: pre-wrap;
+}
+.carta-cursor{
+  display:inline-block; width: 2px; background: var(--azul-noche);
+  animation: parpadearCursor .8s steps(1) infinite;
+  margin-left: 2px;
+}
+@keyframes parpadearCursor{ 50%{ opacity:0; } }
+.carta-firma{
+  text-align:right;
+  font-family: var(--fuente-manuscrita);
+  font-size: 1.4rem;
+  margin-top: 20px;
+  color: var(--dorado);
+}
+
+/* =========================================================================
+   ESCENA 4 — TIMELINE (NUESTRA HISTORIA)
+   ========================================================================= */
+#historia-seccion{ background: var(--blanco-crema); }
+.timeline{
+  position:relative;
+  max-width: 720px; margin: 0 auto;
+}
+.timeline::before{
+  content:'';
+  position:absolute; left: 24px; top:0; bottom:0; width: 3px;
+  background: linear-gradient(180deg, var(--rosa-pastel), var(--celeste-pastel), var(--amarillo-suave));
+  border-radius: 10px;
+}
+.timeline-item{
+  position:relative;
+  padding: 0 0 55px 70px;
+}
+.timeline-item:last-child{ padding-bottom: 0; }
+.timeline-punto{
+  position:absolute; left: 12px; top: 4px;
+  width: 26px; height:26px; border-radius:50%;
+  background: var(--blanco-crema);
+  border: 4px solid var(--rosa-pastel);
+  box-shadow: 0 0 0 6px rgba(247,201,218,0.25);
+}
+.timeline-fecha{
+  display:inline-block;
+  font-family: var(--fuente-manuscrita);
+  color: var(--dorado);
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+.timeline-card{
+  background: var(--blanco-crema);
+  border: 1px solid rgba(35,43,77,0.08);
+  border-radius: var(--radio-card);
+  padding: 22px 26px;
+  box-shadow: var(--sombra-suave);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.timeline-card:hover{ transform: translateY(-5px); box-shadow: var(--sombra-fuerte); }
+.timeline-card h3{ font-size: 1.15rem; color: var(--azul-noche); margin-bottom: 6px; }
+.timeline-card p{ color: #635a78; font-size: .98rem; }
+
+/* =========================================================================
+   ESCENA 5 — GALERÍA (POLAROIDS)
+   ========================================================================= */
+#galeria-seccion{ background: linear-gradient(180deg, var(--beige), var(--celeste-pastel) 140%); }
+.galeria-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px;
+  max-width: 1000px; margin: 0 auto;
+}
+@media (max-width: 900px){ .galeria-grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px){ .galeria-grid{ grid-template-columns: 1fr; } }
+
+.polaroid{
+  background: var(--blanco-crema);
+  padding: 14px 14px 34px;
+  border-radius: 6px;
+  box-shadow: var(--sombra-suave);
+  cursor: pointer;
+  transition: transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .5s ease;
+}
+.polaroid:nth-child(1){ transform: rotate(-6deg); }
+.polaroid:nth-child(2){ transform: rotate(4deg); }
+.polaroid:nth-child(3){ transform: rotate(-3deg); }
+.polaroid:nth-child(4){ transform: rotate(6deg); }
+.polaroid:hover{ transform: scale(1.08) rotate(0deg) translateY(-8px); box-shadow: var(--sombra-fuerte); z-index: 5; }
+.polaroid img{ border-radius: 3px; aspect-ratio: 4/5; object-fit: cover; width:100%; }
+.polaroid figcaption{
+  text-align:center; margin-top: 10px;
+  font-family: var(--fuente-manuscrita);
+  color: var(--texto-oscuro); font-size: 1.1rem;
+}
+
+/* Lightbox */
+#lightbox{
+  position: fixed; inset:0; background: rgba(23,28,54,0.92);
+  display:flex; align-items:center; justify-content:center;
+  z-index: 500; opacity:0; visibility:hidden;
+  transition: opacity .4s ease, visibility .4s ease;
+  padding: 20px;
+}
+#lightbox.activo{ opacity:1; visibility:visible; }
+#lightbox img{ max-width: min(500px,85vw); max-height: 80vh; border-radius: 12px; box-shadow: 0 30px 70px rgba(0,0,0,0.5); }
+#lightbox-cerrar{
+  position:absolute; top: 24px; right: 30px;
+  color: var(--blanco-crema); font-size: 2.2rem; line-height:1;
+  transition: transform .3s ease;
+}
+#lightbox-cerrar:hover{ transform: rotate(90deg); }
+
+/* =========================================================================
+   ESCENA 6 — RAZONES POR LAS QUE TE AMO
+   ========================================================================= */
+#razones-seccion{ background: var(--blanco-crema); }
+.razones-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 22px;
+}
+.razon-card{
+  background: linear-gradient(160deg, var(--blanco-crema), var(--rosa-pastel) 220%);
+  border-radius: var(--radio-card);
+  padding: 28px 22px;
+  text-align:center;
+  border: 1px solid rgba(35,43,77,0.06);
+  box-shadow: var(--sombra-suave);
+  transition: transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .45s ease;
+}
+.razon-card:hover{ transform: translateY(-10px) rotate(-1deg); box-shadow: var(--sombra-fuerte); }
+.razon-icono{ font-size: 2rem; margin-bottom: 12px; animation: latido 2.4s ease-in-out infinite; display:inline-block; }
+@keyframes latido{ 0%,100%{ transform: scale(1); } 15%{ transform: scale(1.18);} 30%{ transform: scale(1);} 45%{ transform: scale(1.12);} 60%{ transform: scale(1);} }
+.razon-card p{ font-size: 1rem; color: var(--texto-oscuro); font-weight: 600; }
+
+/* =========================================================================
+   ESCENA 7 — MOMENTOS CON NUESTRA MASCOTA
+   ========================================================================= */
+#mascota-seccion{
+  background: linear-gradient(180deg, var(--celeste-pastel), var(--blanco-crema));
+  overflow: hidden;
+}
+.mascota-momento{
+  display:flex; align-items:center; gap: 34px;
+  margin-bottom: 70px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mascota-momento:nth-child(even){ flex-direction: row-reverse; }
+.mascota-momento img{ width: 130px; animation: flotarSuave 5s ease-in-out infinite; }
+.mascota-frase{
+  background: var(--blanco-crema);
+  border-radius: 20px;
+  padding: 18px 26px;
+  font-family: var(--fuente-manuscrita);
+  font-size: 1.4rem;
+  box-shadow: var(--sombra-suave);
+  position: relative;
+  max-width: 320px;
+}
+.pajarito-volador{
+  position: absolute;
+  width: 60px;
+  animation: volar 14s linear infinite;
+  opacity: 0.9;
+}
+@keyframes volar{
+  0%{ transform: translate(-10vw, 40px) rotate(0deg); }
+  50%{ transform: translate(55vw, -30px) rotate(8deg); }
+  100%{ transform: translate(120vw, 20px) rotate(-4deg); }
+}
+
+/* =========================================================================
+   ESCENA 8 — CONTADOR
+   ========================================================================= */
+#contador-seccion{
+  background: linear-gradient(160deg, var(--azul-noche-2), var(--azul-noche));
+  color: var(--blanco-crema);
+  text-align:center;
+}
+#contador-seccion .seccion-titulo{ color: var(--blanco-crema); }
+#contador-seccion .seccion-subtitulo{ color: var(--celeste-pastel); }
+.contador-grid{
+  display:flex; flex-wrap:wrap; justify-content:center; gap: 18px;
+  max-width: 800px; margin: 0 auto;
+}
+.contador-item{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 22px 16px;
+  min-width: 100px;
+  flex: 1 1 100px;
+  backdrop-filter: blur(6px);
+}
+.contador-numero{
+  font-family: var(--fuente-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--amarillo-suave);
+  font-variant-numeric: tabular-nums;
+}
+.contador-label{
+  font-size: .78rem; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--celeste-pastel); margin-top: 6px;
+}
+
+/* =========================================================================
+   REPRODUCTOR DE MÚSICA FLOTANTE (ESCENA 9)
+   ========================================================================= */
+#reproductor{
+  position: fixed; bottom: 22px; right: 22px;
+  z-index: 400;
+  background: var(--blanco-crema);
+  border-radius: 100px;
+  box-shadow: var(--sombra-fuerte);
+  display:flex; align-items:center; gap: 10px;
+  padding: 10px 16px 10px 10px;
+  transition: transform .3s ease;
+}
+#reproductor:hover{ transform: translateY(-3px); }
+#btn-play{
+  width: 42px; height:42px; border-radius:50%;
+  background: linear-gradient(135deg, var(--rosa-pastel), var(--amarillo-suave));
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1.1rem;
+  flex-shrink:0;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+#btn-play:hover{ transform: scale(1.1); }
+#reproductor .disco{
+  animation: girar 3s linear infinite;
+  animation-play-state: paused;
+}
+#reproductor.reproduciendo .disco{ animation-play-state: running; }
+@keyframes girar{ from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
+.reproductor-info{ font-size: .78rem; color: var(--texto-oscuro); max-width: 110px; line-height: 1.2; display:none; }
+#volumen{ width: 60px; accent-color: var(--rosa-pastel); display:none; }
+@media (min-width: 640px){
+  .reproductor-info{ display:block; }
+  #volumen{ display:block; }
+}
+
+/* =========================================================================
+   ESCENA 10 — CAJA SORPRESA
+   ========================================================================= */
+#caja-seccion{ background: var(--beige); text-align:center; }
+.caja-contenedor{ perspective: 1000px; display:inline-block; cursor:pointer; }
+.caja{
+  width: 160px; height: 130px;
+  position: relative;
+  margin: 0 auto 20px;
+  transition: transform .5s ease;
+}
+.caja-base{
+  position:absolute; bottom:0; width:100%; height: 90px;
+  background: linear-gradient(135deg, var(--rosa-pastel), #f0a8c4);
+  border-radius: 8px;
+  box-shadow: var(--sombra-suave);
+}
+.caja-tapa{
+  position:absolute; top: 22px; width:100%; height: 34px;
+  background: linear-gradient(135deg, var(--amarillo-suave), var(--dorado));
+  border-radius: 8px;
+  transition: transform .6s cubic-bezier(.34,1.56,.64,1);
+  transform-origin: top center;
+  z-index: 3;
+}
+.caja-lazo-v{ position:absolute; left: 50%; top: 0; bottom: 0; width: 14px; background: var(--celeste-pastel); transform: translateX(-50%); border-radius: 4px; z-index:4;}
+.caja-lazo-h{ position:absolute; top: 32px; left:0; right:0; height: 14px; background: var(--celeste-pastel); border-radius: 4px; z-index:4;}
+.caja-contenedor.abierta .caja-tapa{ transform: rotateX(-110deg) translateY(-10px); }
+.caja-carta-salida{
+  position:absolute; top: -10px; left: 50%; transform: translateX(-50%) scale(0);
+  width: 90px; padding: 10px; background: var(--blanco-crema); border-radius: 8px;
+  box-shadow: var(--sombra-suave);
+  font-family: var(--fuente-manuscrita); font-size: .85rem; text-align:center;
+  transition: transform .6s cubic-bezier(.34,1.56,.64,1) .3s;
+  z-index: 2;
+}
+.caja-contenedor.abierta .caja-carta-salida{ transform: translateX(-50%) translateY(-70px) scale(1); }
+.caja-instruccion{ font-family: var(--fuente-manuscrita); font-size: 1.2rem; color: var(--azul-noche); }
+
+/* =========================================================================
+   ESCENA 11 — MENSAJE FINAL
+   ========================================================================= */
+#final-seccion{
+  position: relative;
+  min-height: 100svh;
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  text-align:center;
+  background: radial-gradient(ellipse at 50% 30%, #3a4a7a 0%, var(--azul-noche-2) 80%);
+  overflow:hidden;
+  padding: 60px 20px;
+}
+.final-titulo{
+  color: var(--blanco-crema);
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  position: relative; z-index: 3;
+}
+.final-subtitulo{
+  color: var(--rosa-pastel);
+  font-family: var(--fuente-manuscrita);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin-top: 18px;
+  position: relative; z-index: 3;
+}
+.confeti{
+  position:absolute; top:-20px;
+  width: 10px; height: 16px;
+  opacity: 0.9;
+  animation: caerConfeti linear infinite;
+}
+@keyframes caerConfeti{
+  to{ transform: translateY(110vh) rotate(540deg); }
+}
+
+/* =========================================================================
+   PIE DE PÁGINA
+   ========================================================================= */
+footer{
+  text-align:center; padding: 30px 20px;
+  background: var(--azul-noche-2);
+  color: rgba(255,255,255,0.4);
+  font-size: .8rem;
+}
+
+/* =========================================================================
+   PÉTALOS CAYENDO (efecto ambiental global, opcional)
+   ========================================================================= */
+.petalo{
+  position: fixed; top: -20px; z-index: 300; pointer-events:none;
+  width: 16px; opacity: .85;
+  animation: caerPetalo linear infinite;
+}
+@keyframes caerPetalo{
+  to{ transform: translateY(110vh) translateX(var(--deriva,30px)) rotate(360deg); }
+}
+
+/* Utilidad: oculto visualmente pero accesible a lectores de pantalla */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+@media (max-width: 600px){
+  .seccion{ padding: 80px 16px; }
+  .mascota-momento{ gap: 18px; }
+}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Yanin ❤️</title>
+<meta name="description" content="Una carta interactiva para Yanin">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     ESCENA 1 — PANTALLA DE CARGA
+     ========================================================= -->
+<div id="loader">
+  <div class="cielo-estrellado" id="loader-estrellas"></div>
+  <img src="img/moon.svg" alt="" class="loader-luna">
+  <p class="loader-texto">Cargando una sorpresa muy especial<span id="loader-puntos">...</span></p>
+  <div class="loader-barra-contenedor">
+    <div class="loader-barra" id="loader-barra"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     ESCENA 2 — HERO PRINCIPAL
+     ========================================================= -->
+<section id="hero">
+  <div class="cielo-estrellado" id="hero-estrellas"></div>
+  <div class="nube nube-1"></div>
+  <div class="nube nube-2"></div>
+  <div class="nube nube-3"></div>
+  <img src="img/moon.svg" alt="Luna" class="hero-luna">
+
+  <div class="hero-contenido">
+    <span class="hero-eyebrow">Una pequeña historia sobre nosotros</span>
+    <h1 class="hero-titulo">Para Yanin</h1>
+    <p class="hero-subtitulo">La niña que cambió mi vida.</p>
+    <button class="btn-comenzar" id="btn-comenzar">Comenzar nuestra historia ❤️</button>
+  </div>
+
+  <span class="hero-scroll-hint">desliza ↓</span>
+</section>
+
+<!-- =========================================================
+     ESCENA 3 — LA CARTA
+     ========================================================= -->
+<section class="seccion" id="carta-seccion">
+  <div class="carta-envoltorio reveal" id="carta-reveal">
+    <div class="carta">
+      <div class="carta-sello">💌</div>
+      <!--
+        EDITA AQUÍ el texto de la carta.
+        El efecto de máquina de escribir se genera solo con JavaScript,
+        no necesitas tocar nada más que este texto.
+      -->
+      <p class="carta-texto" id="carta-texto" data-texto="Mi querida Yanin:
+
+Desde que llegaste a mi vida, todo se volvió más brillante, más tierno y mucho más bonito de vivir.
+
+Quise construirte esto con mis propias manos (y muchas líneas de código) para que sepas, sin ninguna duda, todo lo que significas para mí.
+
+Sigue leyendo... esto apenas comienza."></p>
+      <p class="carta-firma">Con todo mi cariño.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESCENA 4 — NUESTRA HISTORIA (TIMELINE)
+     ========================================================= -->
+<section class="seccion" id="historia-seccion">
+  <h2 class="seccion-titulo reveal">Nuestra historia</h2>
+  <p class="seccion-subtitulo reveal">Cada capítulo que hemos escrito juntos</p>
+
+  <!--
+    EDITA AQUÍ cada momento de la línea de tiempo.
+    Puedes agregar tantos <div class="timeline-item"> como quieras,
+    solo respeta la misma estructura interna.
+  -->
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <span class="timeline-punto"></span>
+      <span class="timeline-fecha">2024</span>
+      <div class="timeline-card">
+        <h3>El día que todo cambió</h3>
+        <p>Conocí a la persona que cambiaría mi vida.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <span class="timeline-punto"></span>
+      <span class="timeline-fecha">Poco después</span>
+      <div class="timeline-card">
+        <h3>Primeras conversaciones</h3>
+        <p>Horas que se sentían como minutos, hablando de todo y de nada.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <span class="timeline-punto"></span>
+      <span class="timeline-fecha">Luego</span>
+      <div class="timeline-card">
+        <h3>Primeras salidas</h3>
+        <p>Cada momento juntos se volvió mi favorito del día.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <span class="timeline-punto"></span>
+      <span class="timeline-fecha">Hoy</span>
+      <div class="timeline-card">
+        <h3>Nuestra historia continúa...</h3>
+        <p>Y quiero seguir escribiéndola contigo, un día a la vez.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESCENA 5 — GALERÍA
+     ========================================================= -->
+<section class="seccion" id="galeria-seccion">
+  <h2 class="seccion-titulo reveal">Momentos que guardo</h2>
+  <p class="seccion-subtitulo reveal">Haz clic en cada foto para verla en grande</p>
+
+  <!--
+    EDITA AQUÍ: reemplaza los archivos img/photo1.svg ... photo4.svg
+    por tus propias fotos (photo1.jpg, photo2.jpg, etc.) y actualiza
+    el atributo src. También puedes cambiar el texto de cada figcaption.
+  -->
+  <div class="galeria-grid">
+    <figure class="polaroid reveal-zoom" data-full="img/photo1.svg">
+      <img src="img/photo1.jpeg" alt="Foto 1 de nosotros" loading="lazy">
+      <figcaption>ese día ❤️</figcaption>
+    </figure>
+    <figure class="polaroid reveal-zoom" data-full="img/photo2.svg">
+      <img src="img/photo2.jpeg" alt="Foto 2 de nosotros" loading="lazy">
+      <figcaption>mi favorita</figcaption>
+    </figure>
+    <figure class="polaroid reveal-zoom" data-full="img/photo3.svg">
+      <img src="img/photo3.jpeg" alt="Foto 3 de nosotros" loading="lazy">
+      <figcaption>riendo juntos</figcaption>
+    </figure>
+    <figure class="polaroid reveal-zoom" data-full="img/photo4.svg">
+      <img src="img/photo4.jpeg" alt="Foto 4 de nosotros" loading="lazy">
+      <figcaption>para siempre</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Lightbox de la galería -->
+<div id="lightbox">
+  <span id="lightbox-cerrar">&times;</span>
+  <img src="" alt="Foto ampliada" id="lightbox-img">
+</div>
+
+<!-- =========================================================
+     ESCENA 6 — RAZONES POR LAS QUE TE AMO
+     ========================================================= -->
+<section class="seccion" id="razones-seccion">
+  <h2 class="seccion-titulo reveal">20 razones por las que te amo</h2>
+  <p class="seccion-subtitulo reveal">(la lista real jamás terminaría)</p>
+
+  <!--
+    EDITA AQUÍ: cada tarjeta es un <div class="razon-card">.
+    Cambia el emoji de .razon-icono y el texto según quieras.
+  -->
+  <div class="razones-grid" id="razones-grid">
+    <div class="razon-card reveal"><span class="razon-icono">❤️</span><p>Amo tu sonrisa</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">✨</span><p>Amo tus ojos</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🌸</span><p>Amo tu forma de ser</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🎶</span><p>Amo tu voz</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🤗</span><p>Amo cuando me abrazas</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">😂</span><p>Amo tu risa</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">💭</span><p>Amo cómo piensas</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🌙</span><p>Amo nuestras charlas de madrugada</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🍀</span><p>Amo tu buena suerte contagiosa</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🎨</span><p>Amo tu creatividad</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🧠</span><p>Amo tu inteligencia</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🫶</span><p>Amo tu bondad</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🥹</span><p>Amo lo sensible que eres</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">💪</span><p>Amo tu fuerza</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🍫</span><p>Amo tus gustos raros (como los míos)</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">📖</span><p>Amo cómo cuentas historias</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🌦️</span><p>Amo cómo me calmas en mis días grises</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🐾</span><p>Amo tu ternura</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">🏡</span><p>Amo sentir que contigo estoy en casa</p></div>
+    <div class="razon-card reveal"><span class="razon-icono">♾️</span><p>Amo que contigo todo se siente infinito</p></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESCENA 7 — MOMENTOS CON NUESTRA MASCOTA
+     ========================================================= -->
+<section class="seccion" id="mascota-seccion">
+  <h2 class="seccion-titulo reveal">Alguien más quiere decirte algo</h2>
+  <p class="seccion-subtitulo reveal">❤</p>
+
+  <img src="img/bird.png" class="pajarito-volador" alt="" style="top:10%;" aria-hidden="true">
+  <img src="img/bird.png" class="pajarito-volador" alt="" style="top:60%; animation-delay: -6s;" aria-hidden="true">
+
+  <!--
+    EDITA AQUÍ las frases de la mascota. Cada bloque es un momento.
+  -->
+  <div class="mascota-momento reveal">
+    <img src="img/puppy.png" alt="Nuestro cachorrito" loading="lazy">
+    <p class="mascota-frase">"Creo que alguien está muy enamorado."</p>
+  </div>
+  <div class="mascota-momento reveal">
+    <img src="img/puppy.png" alt="Nuestro cachorrito" loading="lazy">
+    <p class="mascota-frase">"Sonríe. Alguien piensa mucho en ti hoy."</p>
+  </div>
+  <div class="mascota-momento reveal">
+    <img src="img/puppy.png" alt="Nuestro cachorrito" loading="lazy">
+    <p class="mascota-frase">"La historia aún no termina..."</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESCENA 8 — CONTADOR
+     ========================================================= -->
+<section class="seccion" id="contador-seccion">
+  <h2 class="seccion-titulo reveal">Llevamos contigo</h2>
+  <p class="seccion-subtitulo reveal">Y contando cada segundo desde el 21/7/24</p>
+  <div class="contador-grid reveal">
+    <div class="contador-item">
+      <div class="contador-numero" id="c-anios">0</div>
+      <div class="contador-label">Años</div>
+    </div>
+    <div class="contador-item">
+      <div class="contador-numero" id="c-meses">0</div>
+      <div class="contador-label">Meses</div>
+    </div>
+    <div class="contador-item">
+      <div class="contador-numero" id="c-dias">0</div>
+      <div class="contador-label">Días</div>
+    </div>
+    <div class="contador-item">
+      <div class="contador-numero" id="c-horas">0</div>
+      <div class="contador-label">Horas</div>
+    </div>
+    <div class="contador-item">
+      <div class="contador-numero" id="c-minutos">0</div>
+      <div class="contador-label">Minutos</div>
+    </div>
+    <div class="contador-item">
+      <div class="contador-numero" id="c-segundos">0</div>
+      <div class="contador-label">Segundos</div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESCENA 10 — CAJA SORPRESA
+     ========================================================= -->
+<section class="seccion" id="caja-seccion">
+  <h2 class="seccion-titulo reveal">Una última sorpresa</h2>
+  <p class="seccion-subtitulo reveal">Haz clic en la caja</p>
+
+  <div class="reveal-zoom">
+    <div class="caja-contenedor" id="caja-contenedor">
+      <div class="caja">
+        <div class="caja-carta-salida">Te amo más de lo que las palabras pueden explicar.</div>
+        <div class="caja-tapa"></div>
+        <div class="caja-lazo-v"></div>
+        <div class="caja-lazo-h"></div>
+        <div class="caja-base"></div>
+      </div>
+    </div>
+    <p class="caja-instruccion">🎁 ábreme</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESCENA 11 — MENSAJE FINAL
+     ========================================================= -->
+<section id="final-seccion">
+  <div class="cielo-estrellado" id="final-estrellas"></div>
+  <div id="final-confeti"></div>
+  <h2 class="final-titulo">Gracias por cambiar mi vida.</h2>
+  <p class="final-subtitulo">Te amo infinitamente ❤️</p>
+</section>
+
+<footer>
+  Hecho con ❤️ para Yanin.
+</footer>
+
+<!-- =========================================================
+     REPRODUCTOR DE MÚSICA (ESCENA 9) — flotante en toda la página
+     ========================================================= -->
+<div id="reproductor">
+  <button id="btn-play" aria-label="Reproducir música">
+    <span class="disco" id="icono-play">▶</span>
+  </button>
+  <div class="reproductor-info">Nuestra canción</div>
+  <input type="range" id="volumen" min="0" max="1" step="0.01" value="0.6" aria-label="Volumen">
+  <!-- EDITA AQUÍ: reemplaza music/song.mp3 por tu canción real -->
+  <audio id="audio" src="music/song.mp3" loop preload="none"></audio>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
